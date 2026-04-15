@@ -1,0 +1,67 @@
+import React, { useState } from 'react';
+import TodoItem from './TodoItem';
+
+function TodoList() {
+  const [tasks, setTasks] = useState([
+    { id: 1, text: 'Doctor Appointment', completed: true },
+    { id: 2, text: 'Meeting at School', completed: false }
+  ]);
+
+  const [text, setText] = useState('');
+
+  // Add Task
+  function addTask() {
+    if (text.trim() === '') return;
+
+    const newTask = {
+      id: Date.now(),
+      text: text,
+      completed: false
+    };
+
+    setTasks([...tasks, newTask]);  // ✅ important
+    setText('');
+  }
+
+  // Delete Task
+  function deleteTask(id) {
+    setTasks(tasks.filter(task => task.id !== id));
+  }
+
+  // Toggle Complete
+  function toggleCompleted(id) {
+    setTasks(
+      tasks.map(task =>
+        task.id === id
+          ? { ...task, completed: !task.completed }  // ✅ important
+          : task
+      )
+    );
+  }
+
+  return (
+    <div>
+      <h2>Todo List</h2>
+
+      {tasks.map(task => (
+        <TodoItem
+          key={task.id}
+          task={task}
+          deleteTask={deleteTask}
+          toggleCompleted={toggleCompleted}
+        />
+      ))}
+
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Enter task"
+      />
+
+      <button onClick={addTask}>Add</button>
+    </div>
+  );
+}
+
+export default TodoList;
